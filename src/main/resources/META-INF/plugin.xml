@@ -1,0 +1,27 @@
+<!--suppress PluginXmlValidity -->
+<idea-plugin>
+    <id>com.github.xenforo.query</id>
+    <name>XenForo Query</name>
+    <vendor email="support@xenforo.com" url="https://xenforo.com">XenForo</vendor>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.jetbrains.php</depends>
+    <depends>com.intellij.database</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <completion.contributor
+                language="PHP"
+                implementationClass="com.github.xenforo.query.completion.ColumnCompletionContributor"/>
+        <completion.contributor
+                language="PHP"
+                implementationClass="com.github.xenforo.query.completion.TableCompletionContributor"/>
+        <languageInjector implementation="com.github.xenforo.query.injector.SqlInjector"/>
+
+        <psi.referenceContributor
+                language="PHP"
+                implementation="com.github.xenforo.query.reference.ColumnReferenceContributor"/>
+        <psi.referenceContributor
+                language="PHP"
+                implementation="com.github.xenforo.query.reference.TableReferenceContributor"/>
+    </extensions>
+</idea-plugin>
